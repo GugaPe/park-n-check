@@ -82,7 +82,13 @@ function LocationCrud() {
       const res = await axios.get(`${API_URL}?location=${locationName}`);
       setItems(res.data);
     } catch (err) {
-      console.error('Error fetching items:', err);
+      try {
+        await axios.post(API_URL, payload);
+      } catch (error) {
+          console.log("STATUS:", error.response?.status);
+          console.log("DATA:", error.response?.data);
+          console.log("HEADERS:", error.response?.headers);
+      }
     } finally {
       setLoading(false);
     }
