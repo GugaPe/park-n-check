@@ -140,5 +140,6 @@ CORS_ALLOWED_ORIGINS = [
 ]
 
 CSRF_TRUSTED_ORIGINS = [
-    "https://your-app.onrender.com",
+    "https://park-n-check.onrender.com",
+    "https://park-n-check.vercel.app",
 ]
