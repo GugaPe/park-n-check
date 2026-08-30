@@ -26,7 +26,7 @@ SECRET_KEY = os.environ["SECRET_KEY"]
 DEBUG = os.environ.get("DEBUG", "False") == "True"
 
 ALLOWED_HOSTS = [
-    "your-app.onrender.com",
+    "park-n-check.onrender.com",
 ]
 
 
