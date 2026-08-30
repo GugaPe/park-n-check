@@ -2,9 +2,8 @@ import { useState, useEffect } from 'react';
 import { BrowserRouter, Routes, Route, Link, useParams, Navigate, useLocation } from 'react-router-dom';
 import axios from 'axios';
 
-const response = await axios.get(
-    `${API_URL}/api/items/?location=${location}`
-);
+const API_URL = import.meta.env.VITE_API_URL;
+
 
 const LOCATIONS = [
   { slug: 'south', label: 'South' },
