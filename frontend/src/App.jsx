@@ -2,7 +2,9 @@ import { useState, useEffect } from 'react';
 import { BrowserRouter, Routes, Route, Link, useParams, Navigate, useLocation } from 'react-router-dom';
 import axios from 'axios';
 
-const API_URL = import.meta.env.VITE_API_URL;
+const response = await axios.get(
+    `${API_URL}/api/items/?location=${location}`
+);
 
 const LOCATIONS = [
   { slug: 'south', label: 'South' },
@@ -79,7 +81,7 @@ function LocationCrud() {
   const fetchItems = async () => {
     setLoading(true);
     try {
-      const res = await axios.get(`${API_URL}?location=${locationName}`);
+      const res = await axios.get(`${API_URL}/api/items/?location=${locationName}`);
       setItems(res.data);
     } catch (err) {
       try {
@@ -112,17 +114,17 @@ function LocationCrud() {
     };
 
     if (editingId) {
-      await axios.put(`${API_URL}${editingId}/`, payload);
+      await axios.put(`${API_URL}/api/items/${editingId}/`, payload);
       setEditingId(null);
     } else {
-      await axios.post(API_URL, payload);
+      await axios.post(`${API_URL}/api/items/`, payload);
     }
     setForm(emptyForm);
     fetchItems();
   };
 
   const handleDelete = async (id) => {
-    await axios.delete(`${API_URL}${id}/`);
+    await axios.delete(`${API_URL}/api/items/${id}/`);
     fetchItems();
   };
 
