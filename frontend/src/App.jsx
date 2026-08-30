@@ -5,7 +5,7 @@ import axios from 'axios';
 const API_URL = import.meta.env.VITE_API_URL;
 
 const LOCATIONS = [
-  { slug: 'south', label: 'South' },
+  { slug: 'south', label: 'Sout' },
   { slug: 'north', label: 'North' },
   { slug: 'ckto', label: 'CKTO' },
   { slug: 'hkmc', label: 'HKMC' },
