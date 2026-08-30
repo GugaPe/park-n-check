@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { BrowserRouter, Routes, Route, Link, useParams, Navigate, useLocation } from 'react-router-dom';
 import axios from 'axios';
 
-const API_URL = 'http://127.0.0.1:8000/api/items/';
+const API_URL = import.meta.env.VITE_API_URL;
 
 const LOCATIONS = [
   { slug: 'south', label: 'South' },
